@@ -1,0 +1,13 @@
+{% if object %}
+<h1>Editar Tarea: {{ object.titulo }}</h1>
+{% else %}
+<h1>Crear Nueva Tarea</h1>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %} {{ form.as_p }}
+
+  <button type="submit">Guardar Tarea</button>
+</form>
+
+<p><a href="{% url 'tareas:tarea_list' %}">Cancelar y Volver a la Lista</a></p>

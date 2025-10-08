@@ -1,0 +1,11 @@
+<h1>Confirmar Eliminación</h1>
+
+<p>¿Estás seguro que deseas eliminar la tarea **"{{ object.titulo }}"**?</p>
+
+<form method="post">
+  {% csrf_token %}
+
+  <button type="submit">Sí, Eliminar</button>
+</form>
+
+<p><a href="{% url 'tareas:tarea_detail' object.pk %}">Cancelar</a></p>
